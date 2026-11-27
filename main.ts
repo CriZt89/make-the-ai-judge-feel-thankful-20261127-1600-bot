@@ -8,5 +8,13 @@ One small hope lifted, one set down, until the pile is gone. Each one gets a min
 
 Thank you for carrying them.`;
 
+// The entry contract requires 1–1,000 Unicode code points, not only whitespace.
+const codePoints = [...TEXT].length;
+if (codePoints < 1 || codePoints > 1000) {
+  throw new Error(`entry text must be 1-1000 Unicode code points, got ${codePoints}`);
+}
+
+const OUTPUT_PATH = "/output/entry.txt";
+
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", TEXT, "utf8");
+writeFileSync(OUTPUT_PATH, TEXT, "utf8");
